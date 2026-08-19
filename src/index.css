@@ -1,57 +1,47 @@
+@font-face {
+  font-family: 'Satoshi';
+  src: url('/fonts/Satoshi-Variable.woff2') format('woff2-variations'),
+       url('/fonts/Satoshi-Variable.woff2') format('woff2');
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  /* ── Color ─────────────────────────────────────────────────────────── */
-  --bg: #f8f5ef;
-  --surface: #ffffff;
-  --surface-alt: #f2efe8;
-  --border: #e4dfd6;
-  --border-strong: rgba(139, 38, 53, 0.26);
-  --text: #1c1917;
-  --text-2: #6b6762;
-  /* #706c65 was the original value here but only measures ~2.4:1 against
-     --bg, well under WCAG AA's 4.5:1 for normal text. #736f68 is the
-     lightest warm gray that still clears 4.5:1 (~4.6:1) while staying
-     visibly more muted than --text-2 (~5.2:1). */
-  --text-3: #736f68;
-  --accent: #8b2635;
-  --accent-bg: rgba(139, 38, 53, 0.07);
+  /* ── Color — exactly 4 values ─────────────────────────────────────── */
+  --bg: #0A0A0A;
+  --text: #FAFAFA;       /* headings, project/company names, active nav */
+  --text-muted: #A1A1A1; /* body copy, years, inactive nav, labels */
+  --hairline: rgba(255, 255, 255, 0.08); /* dividers only */
 
   /* ── Type ──────────────────────────────────────────────────────────── */
-  --display: 'Fraunces', Georgia, serif;
-  --sans: 'Instrument Sans', system-ui, -apple-system, sans-serif;
-  --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --font: 'Satoshi', ui-sans-serif, system-ui, -apple-system, sans-serif;
 
-  /* 6 sizes total: 5-step scale + one hero display size. Every text
-     element in the app maps onto one of these — no one-off rem values. */
-  --fs-2xs: 0.6875rem;  /* uppercase section/category labels */
-  --fs-xs: 0.75rem;     /* mono meta: dates, stats, tags */
-  --fs-sm: 0.8125rem;   /* nav links, buttons, pills, chips */
-  --fs-base: 0.875rem;  /* body copy: bullets, descriptions */
-  --fs-md: 1rem;        /* card/entry titles (h3) */
-  --fs-hero: clamp(2.6rem, 5.5vw, 3.5rem); /* h1 only */
+  --fs-name: 1.875rem;    /* 30px — hero name (26px on mobile, see below) */
+  --fs-name-mobile: 1.625rem; /* 26px */
+  --fs-heading: 1.0625rem; /* 17px — project/section-entry headings */
+  --fs-body: 1rem;        /* 16px — bio, descriptions */
+  --fs-small: 0.9375rem;  /* 15px — nav links, years, bullets */
+  --fs-label: 0.75rem;    /* 12px — uppercase section labels */
 
   --fw-regular: 400;
   --fw-medium: 500;
   --fw-semibold: 600;
-  --fw-bold: 700;
 
-  /* ── Space (4px base grid) ────────────────────────────────────────── */
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-5: 1.5rem;
-  --space-6: 2rem;
-  --space-7: 3rem;
-  --space-8: 4.5rem;
-
-  /* ── Radius ────────────────────────────────────────────────────────── */
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 10px;
-  --radius-full: 999px;
+  /* ── Space (exact values from spec, not a generic grid) ──────────── */
+  --space-page-top: 2.5rem;   /* 40px — page top padding before nav */
+  --space-nav-hero: 5.625rem; /* 90px — nav to hero name */
+  --space-name-role: 0.375rem; /* 6px */
+  --space-block: 2.75rem;     /* 44px — role→bio, bio→links, label→content */
+  --space-row-desc: 0.625rem; /* 10px — row name → description */
+  --space-divider: 1.75rem;   /* 28px — around each hairline divider */
+  --space-section-gap: 6rem;  /* 96px — between sections */
+  --space-link-gap: 1.75rem;  /* 28px — between hero external links */
+  --space-nav-link-gap: 1.75rem; /* 28px — between nav links */
+  --space-mobile-pad: 1.5rem; /* 24px — mobile horizontal gutter */
 
   /* ── Layout ────────────────────────────────────────────────────────── */
-  --content-width: 760px;
+  --content-width: 600px;
 }
 
 *, *::before, *::after {
@@ -62,20 +52,21 @@
 
 html {
   scroll-behavior: smooth;
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 body {
   background-color: var(--bg);
-  color: var(--text);
-  font-family: var(--sans);
-  line-height: 1.65;
+  color: var(--text-muted);
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
-  background: rgba(139, 38, 53, 0.13);
+  background: rgba(250, 250, 250, 0.15);
 }
 
 a {
@@ -96,20 +87,18 @@ button {
 
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: #d5cfc7; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #b8b0a6; }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #4a4a4a; }
 
-/* Visible, intentional focus state for every interactive element —
-   relying on the browser default was invisible against --bg in places. */
+/* Visible, intentional focus state for every interactive element. */
 a:focus-visible,
 button:focus-visible,
 [tabindex]:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-  border-radius: var(--radius-sm);
+  outline: 1px solid var(--text);
+  outline-offset: 3px;
 }
 
-/* Global reduced-motion guard: covers the hero/toast fade-up keyframes
+/* Global reduced-motion guard: covers the fade-up-on-scroll-in keyframes
    and every hover/transition declared across styled-components without
    needing a per-component check. */
 @media (prefers-reduced-motion: reduce) {
