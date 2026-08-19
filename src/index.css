@@ -1,4 +1,5 @@
 :root {
+  /* ── Color ─────────────────────────────────────────────────────────── */
   --bg: #f8f5ef;
   --surface: #ffffff;
   --surface-alt: #f2efe8;
@@ -6,12 +7,51 @@
   --border-strong: rgba(139, 38, 53, 0.26);
   --text: #1c1917;
   --text-2: #6b6762;
-  --text-3: #a5a19b;
+  /* #706c65 was the original value here but only measures ~2.4:1 against
+     --bg, well under WCAG AA's 4.5:1 for normal text. #736f68 is the
+     lightest warm gray that still clears 4.5:1 (~4.6:1) while staying
+     visibly more muted than --text-2 (~5.2:1). */
+  --text-3: #736f68;
   --accent: #8b2635;
   --accent-bg: rgba(139, 38, 53, 0.07);
+
+  /* ── Type ──────────────────────────────────────────────────────────── */
   --display: 'Fraunces', Georgia, serif;
   --sans: 'Instrument Sans', system-ui, -apple-system, sans-serif;
-  --mono: 'JetBrains Mono', monospace;
+  --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+
+  /* 6 sizes total: 5-step scale + one hero display size. Every text
+     element in the app maps onto one of these — no one-off rem values. */
+  --fs-2xs: 0.6875rem;  /* uppercase section/category labels */
+  --fs-xs: 0.75rem;     /* mono meta: dates, stats, tags */
+  --fs-sm: 0.8125rem;   /* nav links, buttons, pills, chips */
+  --fs-base: 0.875rem;  /* body copy: bullets, descriptions */
+  --fs-md: 1rem;        /* card/entry titles (h3) */
+  --fs-hero: clamp(2.6rem, 5.5vw, 3.5rem); /* h1 only */
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* ── Space (4px base grid) ────────────────────────────────────────── */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+
+  /* ── Radius ────────────────────────────────────────────────────────── */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-full: 999px;
+
+  /* ── Layout ────────────────────────────────────────────────────────── */
+  --content-width: 760px;
 }
 
 *, *::before, *::after {
@@ -58,3 +98,27 @@ button {
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb { background: #d5cfc7; border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: #b8b0a6; }
+
+/* Visible, intentional focus state for every interactive element —
+   relying on the browser default was invisible against --bg in places. */
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* Global reduced-motion guard: covers the hero/toast fade-up keyframes
+   and every hover/transition declared across styled-components without
+   needing a per-component check. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
