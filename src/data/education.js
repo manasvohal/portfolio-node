@@ -14,9 +14,9 @@ export const education = {
   school: 'Rutgers University – New Brunswick',
   degree: 'B.S. Computer Science & B.S. Data Science (Double Major)',
   location: 'New Brunswick, NJ',
-  expected: 'Exp. Dec 2027',
+  expected: 'Exp. May 2027',
   gpa: '3.6 / 4.0',
-  honors: ['Honors College', "Dean's List", "Dean's Scholarship"],
+  honors: ["Dean's List", "Dean's Scholarship"],
   coursework: [
     'Data Structures',
     'Intro to Data Science',
